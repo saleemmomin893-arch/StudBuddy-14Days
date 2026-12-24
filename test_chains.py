@@ -1,26 +1,22 @@
 from studybuddy.chains import explain_chain, study_chain
 
-result = explain_chain.invoke({
-    "topic": "Machine Learning",
-    "level": "college"
+topic = "Machine Learning"
+level = "Beginner"
+
+print("\n========== EXPLANATION ==========\n")
+
+explanation = explain_chain.invoke({
+    "topic": topic,
+    "level": level
 })
 
-print("\n========== EXPLANATION ==========")
-print(result)
+print(explanation)
 
-topics = [
-    {"topic": "Machine Learning", "level": "college"},
-    {"topic": "Database Management Systems", "level": "college"},
-    {"topic": "Operating Systems", "level": "college"}
-]
+print("\n========== REVISION POINTS ==========\n")
 
-results = study_chain.batch(
-    topics,
-    config={"max_concurrency": 1}
-)
+revision = study_chain.invoke({
+    "topic": topic,
+    "level": level
+})
 
-for topic, result in zip(topics, results):
-    print("\n================================")
-    print("TOPIC:", topic["topic"])
-    print("REVISION POINTS:")
-    print(result)
+print(revision)
