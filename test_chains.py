@@ -1,22 +1,8 @@
-from studybuddy.chains import explain_chain, study_chain
+from studybuddy.llm import get_llm
 
-topic = "Machine Learning"
-level = "Beginner"
+llm = get_llm()
 
-print("\n========== EXPLANATION ==========\n")
+response = llm.invoke("Explain LangChain chains in simple words.")
 
-explanation = explain_chain.invoke({
-    "topic": topic,
-    "level": level
-})
-
-print(explanation)
-
-print("\n========== REVISION POINTS ==========\n")
-
-revision = study_chain.invoke({
-    "topic": topic,
-    "level": level
-})
-
-print(revision)
+print("\n========== Chain Test ==========")
+print(response.content)
