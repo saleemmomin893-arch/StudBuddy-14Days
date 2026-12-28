@@ -1,7 +1,8 @@
 
 import streamlit as st
+
 from studybuddy.chat import get_response
-from studybuddy.chains import generate_response
+from studybuddy.chains import study_chain, make_flashcards
 
 st.set_page_config(
     page_title="StudyBuddy AI",
@@ -10,18 +11,17 @@ st.set_page_config(
 )
 
 st.title("📚 StudyBuddy AI")
-st.subheader("Your Personal AI Learning Assistant")
-st.write("Learn smarter with AI-powered explanations, chat, and flashcards.")
+st.caption("Your personal AI-powered learning assistant")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 with st.sidebar:
-    st.title("🎯 Study Tools")
+    st.header("🎯 Study Tools")
 
     topic = st.text_area(
         "Enter your study topic",
-        placeholder="Example: Machine Learning"
+        placeholder="Example: Artificial Intelligence"
     )
 
     explain_button = st.button("📖 Explain", use_container_width=True)
@@ -38,45 +38,49 @@ with st.sidebar:
 
 if explain_button:
     if topic.strip():
-        with st.spinner("Generating explanation..."):
+        with st.spinner("Preparing your explanation..."):
             try:
-                result = generate_response(
-                    f"Explain {topic} in simple beginner-friendly language with examples."
-                )
+                result = study_chain.invoke({
+                    "topic": topic,
+                    "level": "Beginner"
+                })
+
                 st.subheader("📖 Topic Explanation")
-                st.markdown(result)
+                st.markdown(result["explanation"])
+
             except Exception as e:
-                st.error(f"Error: {e}")
+                st.error(f"Explanation error: {e}")
     else:
-        st.warning("Please enter a study topic.")
+        st.warning("Please enter a topic first.")
 
 
 if flashcard_button:
     if topic.strip():
         with st.spinner("Generating flashcards..."):
             try:
-                result = generate_response(
-                    f"Create 5 study flashcards about {topic}. "
-                    "Format each as Question: followed by Answer:. "
-                    "Use simple beginner-friendly language."
-                )
+                result = make_flashcards(topic)
+
                 st.subheader("🗂️ Your Flashcards")
-                st.markdown(result)
+
+                for index, card in enumerate(result.flashcards, 1):
+                    with st.expander(f"Flashcard {index}"):
+                        st.markdown(f"**Question:** {card.question}")
+                        st.markdown(f"**Answer:** {card.answer}")
+
             except Exception as e:
-                st.error(f"Flashcard Error: {e}")
+                st.error(f"Flashcard error: {e}")
     else:
-        st.warning("Please enter a study topic.")
+        st.warning("Please enter a topic first.")
 
 
 st.divider()
-st.header("💬 Chat with StudyBuddy")
-st.write("Ask questions and learn through conversation.")
+st.subheader("💬 Chat with StudyBuddy")
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-user_input = st.chat_input("Ask anything about your studies...")
+user_input = st.chat_input("Ask StudyBuddy anything...")
 
 if user_input:
     st.session_state.messages.append({
@@ -100,5 +104,5 @@ if user_input:
                 })
 
             except Exception as e:
-                st.error(f"Chat Error: {e}")
+                st.error(f"Chat error: {e}")
                 st.session_state.messages.pop()

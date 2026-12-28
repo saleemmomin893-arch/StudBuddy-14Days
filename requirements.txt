@@ -1,4 +1,4 @@
-langchain
-langchain-groq
-python-dotenv
-streamlit
+langchain==1.7.1
+langchain-groq==1.2.1
+python-dotenv==1.2.4
+streamlit==1.69.0
