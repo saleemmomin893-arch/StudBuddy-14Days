@@ -1,0 +1,88 @@
+Introduction to Machine Learning
+
+Beginner-friendly study notes
+
+1. What is Machine Learning?
+
+Machine Learning (ML) is a branch of Artificial Intelligence that allows
+computers to learn patterns from data and make predictions or decisions
+without being explicitly programmed for every task. A machine-learning
+system uses examples to improve its performance on a task.
+
+2. How Machine Learning Works
+
+A typical machine-learning workflow includes collecting data, cleaning
+and preparing the data, selecting useful features, choosing an
+algorithm, training the model, evaluating its performance, and using the
+model to make predictions. The quality and quantity of training data can
+strongly affect the result.
+
+3. Main Types of Machine Learning
+
+Supervised learning uses labelled examples, where the correct answer is
+provided during training. Unsupervised learning finds patterns in data
+without labelled answers. Reinforcement learning trains an agent to make
+decisions by receiving rewards or penalties from its environment.
+
+4. Supervised Learning
+
+Classification predicts a category, such as whether an email is spam or
+not spam. Regression predicts a numerical value, such as a house price.
+Common supervised algorithms include linear regression, logistic
+regression, decision trees, random forests, support vector machines, and
+k-nearest neighbours.
+
+5. Unsupervised Learning
+
+Clustering groups similar data points together. For example, a business
+might group customers according to purchasing behaviour. Dimensionality
+reduction represents data with fewer variables while attempting to
+preserve important information. K-Means is a widely used clustering
+algorithm.
+
+6. Training and Testing Data
+
+A dataset is often divided into training and testing portions. The
+training set is used to fit the model. The test set is kept separate and
+is used to estimate how well the model performs on unseen data. A
+validation set may also be used to compare models or tune settings.
+
+7. Model Evaluation
+
+For classification, common measures include accuracy, precision, recall,
+and the F1-score. A confusion matrix shows correct and incorrect
+predictions by category. For regression, common measures include mean
+absolute error, mean squared error, and the coefficient of determination
+(R-squared). The appropriate measure depends on the problem.
+
+8. Overfitting and Underfitting
+
+Overfitting occurs when a model learns the training examples too
+closely, including noise, and performs poorly on new data. Underfitting
+occurs when a model is too simple to learn the important patterns. More
+representative data, suitable model complexity, regularisation, and
+cross-validation can help improve generalisation.
+
+9. Real-World Applications
+
+Machine learning is used in email spam filtering, product
+recommendations, fraud detection, medical image analysis, speech
+recognition, translation, traffic forecasting, and predictive
+maintenance. Applications should be tested carefully because errors can
+affect people and organisations.
+
+10. Important Terms
+
+A feature is an input variable used by a model. A label is the target
+value the model is trained to predict in supervised learning. An
+algorithm is a procedure used to learn from data. A model is the result
+of training an algorithm. Inference is the process of using a trained
+model to make predictions.
+
+11. Conclusion
+
+Machine learning helps systems identify patterns in data and use those
+patterns to make predictions or decisions. Understanding the data,
+selecting a suitable method, evaluating results on unseen examples, and
+monitoring the model are all important parts of a reliable
+machine-learning project.
